@@ -1,4 +1,4 @@
-/* ================= Fire / Naruto theme ================= */
+/* ================= Fire / Naruto Pro Theme ================= */
 :root {
   color-scheme: dark;
   --fire-1: #ffd000;
@@ -82,41 +82,65 @@ body::before {
 }
 
 .intro {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   width: 100%;
+  padding-bottom: 18px;
   text-align: left;
+}
+.intro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffd000, #ff3c00, transparent);
+  opacity: 0.85;
 }
 
 .brand-row { display: flex; align-items: center; gap: 14px; flex: none; }
 
-/* Fire logo (CSS only) */
+/* Fire logo (clipped / professional) */
 .project-logo {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 70px;
-  height: 70px;
+  width: 74px;
+  height: 74px;
   flex: none;
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 50% 70%, #ffd000 0%, #ff8a00 35%, #ff3c00 65%, #7a0f0f 100%);
-  font-size: 36px;
-  line-height: 1;
-  box-shadow: var(--glow), inset 0 0 0 2px rgba(255, 220, 150, 0.25);
+  background: linear-gradient(145deg, #ffb800 0%, #ff5e00 45%, #b90000 100%);
+  clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+  filter: drop-shadow(0 0 14px rgba(255, 100, 0, 0.65));
   user-select: none;
-  animation: firePulse 2.2s ease-in-out infinite;
+  animation: firePulse 2.4s ease-in-out infinite;
+}
+.project-logo::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #140803;
+  clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+  z-index: 0;
+}
+.project-logo svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 6px #ff7a00);
 }
 @keyframes firePulse {
-  0%, 100% { transform: scale(1); box-shadow: var(--glow), inset 0 0 0 2px rgba(255, 220, 150, 0.25); }
-  50% { transform: scale(1.04); box-shadow: 0 0 38px rgba(255, 120, 0, 0.7), inset 0 0 0 2px rgba(255, 220, 150, 0.4); }
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 100, 0, 0.55)); }
+  50% { filter: drop-shadow(0 0 22px rgba(255, 140, 0, 0.85)); }
 }
 
 .brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 
 h1 {
+  position: relative;
   white-space: nowrap;
   margin: 0;
   font-size: clamp(28px, 6vmin, 58px);
@@ -127,8 +151,9 @@ h1 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 4px 24px rgba(255, 80, 0, 0.45);
-  filter: drop-shadow(0 0 12px rgba(255, 100, 0, 0.35));
+  text-shadow:
+    0 0 18px rgba(255, 100, 0, 0.45),
+    0 6px 24px rgba(0, 0, 0, 0.7);
 }
 
 .creators { margin: 0; color: var(--muted); font-size: 14px; white-space: nowrap; }
@@ -140,22 +165,41 @@ h1 {
 
 .credits-area { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 
-/* Fire QR tile (CSS only, no image, no white box) */
+/* Ninja seal tile (no image, no white box) */
 .qr-code {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   width: 104px;
   height: 104px;
-  border-radius: 12px;
+  border-radius: 14px;
   background:
-    radial-gradient(circle at 50% 50%, #2b1208 0%, #1a0a05 60%, #0d0502 100%);
-  border: 2px solid var(--fire-2);
-  font-size: 44px;
-  line-height: 1;
-  box-shadow: var(--glow), inset 0 0 24px rgba(255, 100, 0, 0.25);
+    radial-gradient(circle at 50% 50%, #2a1005 0%, #160803 70%, #0a0402 100%);
+  border: 2px solid #ff8a00;
+  box-shadow:
+    0 0 22px rgba(255, 90, 0, 0.35),
+    inset 0 0 28px rgba(255, 80, 0, 0.25);
   user-select: none;
+}
+.qr-code::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(255, 180, 80, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.qr-label {
+  font-size: 42px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffe680, #ff7a00, #c40000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 22px rgba(255, 110, 0, 0.55);
+  font-family: "Noto Sans JP", "Yu Gothic", "Segoe UI", sans-serif;
 }
 
 .credits {
@@ -244,6 +288,7 @@ h2 {
 }
 
 .log-output {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -253,16 +298,29 @@ h2 {
     repeating-linear-gradient(0deg, rgba(255, 100, 0, 0.05) 0 1px, transparent 1px 22px),
     #0b0503;
 }
+.log-output::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 90, 0, 0.08), transparent 65%);
+}
 #console {
+  position: relative;
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: inherit;
   font-size: 18px;
   line-height: 1.6;
-  color: #ffe6c2;
+  color: #ffdfb3;
+  text-shadow: 0 0 6px rgba(255, 100, 0, 0.18);
 }
-#console .log-err { color: #ff6b6b; font-weight: 600; }
+#console .log-err {
+  color: #ff6b4a;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 60, 0, 0.45);
+}
 
 .restart-banner, .success-banner {
   margin: 14px 0 0;
@@ -318,7 +376,8 @@ h2 {
   .demo-button { top: 15px; right: 14px; padding: 7px 10px; font-size: 11px; }
   .page { width: min(100% - 28px, 680px); padding-top: 54px; padding-bottom: 12px; }
   .brand-row { gap: 7px; }
-  .project-logo { width: 44px; height: 44px; font-size: 22px; }
+  .project-logo { width: 50px; height: 50px; }
+  .project-logo svg { width: 30px; height: 30px; }
   .creators { font-size: 11px; }
   .credits { font-size: 11px; }
   .community-thanks { font-size: 11px; }
@@ -326,13 +385,15 @@ h2 {
   .console-header { padding: 0 16px; }
   .log-output { padding: 17px 16px; }
   .console-footer { padding: 0 16px; }
-  .qr-code { width: 72px; height: 72px; font-size: 30px; }
+  .qr-code { width: 72px; height: 72px; }
+  .qr-label { font-size: 30px; }
 }
 @media (max-height: 500px) {
   .demo-button { top: 8px; right: 8px; }
   .page { gap: 12px; padding: 8px 0; }
   .brand-row { margin-top: 4px; }
-  .project-logo { width: 38px; height: 38px; font-size: 20px; }
+  .project-logo { width: 40px; height: 40px; }
+  .project-logo svg { width: 24px; height: 24px; }
   h1 { font-size: clamp(24px, 6vmin, 38px); }
   .credits-area { margin-top: 8px; gap: 4px; }
   .credits { font-size: 10px; line-height: 1.2; }
@@ -340,5 +401,6 @@ h2 {
   .console { max-height: none; }
   .console-header { height: 44px; }
   .console-footer { height: 26px; }
-  .qr-code { width: 60px; height: 60px; font-size: 26px; }
+  .qr-code { width: 60px; height: 60px; }
+  .qr-label { font-size: 24px; }
 }
