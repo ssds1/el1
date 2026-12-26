@@ -3,23 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071522" />
+    <meta name="theme-color" content="#ff5a00" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino — PS5 14.22 / 14.23 FontRanges native bootstrap</title>
+    <title>ElNino — Fire Edition</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <button class="demo-button" id="demo-button" type="button">Demo</button>
+
     <main class="page">
       <header class="intro">
         <div class="brand-row">
-          <img class="project-logo" src="project-logo.png" alt="ElNino" />
+          <span class="project-logo" aria-hidden="true">🔥</span>
           <div class="brand-copy">
             <h1>ElNino</h1>
             <p class="creators">by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong></p>
             <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
           </div>
         </div>
+
         <div class="credits-area">
+          <span class="qr-code" aria-hidden="true">🔥</span>
           <div class="credits" aria-label="Credits">
             <p><strong>SSN (Jaden Miller)</strong> — Gave us userland R/W</p>
             <p><strong>TFujiwara</strong> — Gave NaN subscription for GLM 5.3</p>
@@ -47,20 +51,13 @@
       </section>
 
       <p id="success-banner" class="success-banner" role="status" hidden></p>
-
       <p id="restart-banner" class="restart-banner" role="alert" hidden>
         &#9888; Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.
       </p>
     </main>
 
-    <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
-         src/core.js (the logger that writes to #console above) and the rest of the
-         chain, then runs fontranges_main(). All on-screen output goes through #console. -->
     <script>
       (function () {
-        // Primary: the src/main.js next to this page. On some hosts (e.g. the
-        // manuals.playstation.net redirect) that relative load intermittently
-        // fails, so fall back to the canonical GitHub Pages copy.
         const FALLBACK = 'https://breadjs.github.io/elnino/src/main.js';
         const cacheBust = '?v=' + Date.now();
 
