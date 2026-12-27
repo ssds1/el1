@@ -12,40 +12,48 @@
     <div class="fire-hud-bar"></div>
 
     <main class="ninja-shell">
-      <!-- Top HUD header -->
+      <!-- Top HUD -->
       <header class="hud-top">
         <div class="hud-brand">
           <div class="fire-crest">
-            <svg viewBox="0 0 64 64" width="34" height="34">
+            <svg viewBox="0 0 64 64" width="30" height="30">
               <path d="M32 5C22 18 14 24 14 38a18 18 0 0 0 36 0c0-10-6-14-10-24-2 6-5 8-8 10 1-7-1-14 0-20z" fill="#ff3c00"/>
               <path d="M32 15c-6 10-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd000"/>
             </svg>
           </div>
           <div class="hud-titles">
-            <h1>ELNINO<span>//14.22</span></h1>
+            <div class="title-line">
+              <h1>ELNINO</h1>
+              <span class="ver-badge">v14.22</span>
+            </div>
             <p class="sub-credit">BreadJS · Ascend · GK1899</p>
           </div>
         </div>
 
         <div class="hud-actions">
-          <span class="ninja-seal" title="Ninja">忍</span>
+          <span class="ninja-seal" title="Shinobi">忍</span>
           <button class="cyber-btn" id="demo-button" type="button">DEMO</button>
         </div>
       </header>
 
-      <!-- Firmware strip -->
+      <!-- Status Strip -->
       <div class="fw-strip">
         <span class="fw-pill" id="fw-detect" hidden>Detecting firmware…</span>
-        <span class="fw-pill" id="status-text">SYSTEM READY</span>
+        <span class="fw-pill status-ready" id="status-text">SYSTEM READY</span>
       </div>
 
-      <!-- Main split: Console + Info Side -->
+      <!-- Main Grid -->
       <section class="hud-grid">
+        <!-- Terminal -->
         <div class="terminal-wrap">
           <div class="terminal-bar">
-            <div class="t-dots"><i></i><i></i><i></i></div>
-            <span class="t-title">KONOHA_SHELL ~ native_bootstrap</span>
-            <span class="t-status"><b id="status-dot" class="live-dot"></b> LIVE</span>
+            <div class="t-left">
+              <div class="t-dots"><i></i><i></i><i></i></div>
+              <span class="t-title">KONOHA_SHELL</span>
+            </div>
+            <div class="t-right">
+              <span class="t-status"><b id="status-dot" class="live-dot"></b> LIVE</span>
+            </div>
           </div>
           <div class="log-output" id="log-output" role="log" aria-live="polite">
             <pre id="console"></pre>
@@ -56,12 +64,15 @@
           </div>
         </div>
 
+        <!-- Sidebar -->
         <aside class="scroll-side">
           <div class="side-block">
             <h3>SCROLL / CREDITS</h3>
-            <p><strong>SSN (Jaden Miller)</strong> — Userland R/W</p>
-            <p><strong>TFujiwara</strong> — NaN subscription (GLM 5.3)</p>
-            <p><strong>discodrew</strong> — Claude subscription</p>
+            <ul class="credit-list">
+              <li><strong>SSN (Jaden Miller)</strong><span>Userland R/W</span></li>
+              <li><strong>TFujiwara</strong><span>GLM 5.3 sub</span></li>
+              <li><strong>discodrew</strong><span>Claude sub</span></li>
+            </ul>
           </div>
           <div class="side-block community">
             <h3>UNKNOWNLABS</h3>
