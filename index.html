@@ -3,94 +3,145 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ff5a00" />
+    <meta name="theme-color" content="#0a0c10" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino — Shinobi Mission</title>
+    <title>ElNino // System Telemetry</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="ember-top"></div>
-
-    <div class="stage">
-      <!-- 1. STAGE HEADER -->
-      <header class="stage-header">
-        <div class="sigil">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M32 4C20 18 12 26 12 40a20 20 0 0 0 40 0c0-11-7-16-12-27-2 7-6 9-9 11 1-8-1-15 1-20z" fill="#ff3c00"/>
-            <path d="M32 16c-6 9-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd000"/>
-          </svg>
+    <div class="hud-frame">
+      <!-- 1. TOP TELEMETRY BAR -->
+      <header class="hud-top-bar">
+        <div class="tele-left">
+          <span class="pulse-orb"></span>
+          <span class="tele-status">STANDBY // SYSTEM TELEMETRY</span>
         </div>
-        <div class="stage-title">
-          <h1>ELNINO <small>忍</small></h1>
-          <p>Crafted by <b>BreadJS</b> · <b>Ascend</b> · <b>GK1899</b></p>
+        <div class="tele-right">
+          <span class="tele-wave" aria-hidden="true">∿</span>
+          <span class="tele-bars" aria-hidden="true">▂▄▆▃▅</span>
+          <span class="tele-uptime">UPTIME: 0d: 2ms</span>
         </div>
-        <button class="action-pill" id="demo-button" type="button">LAUNCH DEMO</button>
       </header>
 
-      <!-- 2. MISSION CORE -->
-      <section class="mission-core">
-        <div class="mission-card">
-          <div class="card-rail">
-            <span>MISSION LOG</span>
-            <span class="rail-live"><i id="status-dot"></i> <b id="status-text">STANDBY</b></span>
+      <!-- 2. BRAND + LAUNCH DEMO -->
+      <section class="hud-brand-row">
+        <div class="brand-plaque">
+          <div class="flame-emblem">
+            <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+              <path d="M32 6C22 18 14 25 14 38a18 18 0 0 0 36 0c0-10-6-14-10-24-2 6-5 8-8 10 1-7-1-13 0-18z" fill="#ff7b00"/>
+              <path d="M32 16c-6 10-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd000"/>
+            </svg>
           </div>
+          <div class="brand-text">
+            <h1>ELNINO · 忍</h1>
+            <p>Crafted by BreadJS · Ascend</p>
+          </div>
+        </div>
 
-          <div class="card-screen" id="log-output" role="log" aria-live="polite">
+        <button class="launch-btn" id="demo-button" type="button">
+          <span class="btn-icon">❖</span> LAUNCH DEMO
+        </button>
+      </section>
+
+      <!-- 3. OPERATOR CREDITS // NETWORK -->
+      <section class="credits-panel">
+        <div class="panel-head">
+          <span class="head-title">OPERATOR CREDITS // NETWORK</span>
+          <span class="head-deco" aria-hidden="true"></span>
+        </div>
+
+        <div class="credits-grid">
+          <article class="credit-card">
+            <strong>SSN (Jaden Miller)</strong>
+            <span>Userland R/W</span>
+          </article>
+          <article class="credit-card">
+            <strong>TFujiwara</strong>
+            <span>GLM 5.3 Sponsor</span>
+          </article>
+          <article class="credit-card">
+            <strong>discodrew</strong>
+            <span>Claude Sponsor</span>
+          </article>
+          <article class="credit-card">
+            <strong>UnknownLabs</strong>
+            <span>Community Ride</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. MISSION LOG // CONSOLE TERMINAL -->
+      <section class="console-panel">
+        <div class="panel-head">
+          <span class="head-title">MISSION LOG // CONSOLE TERMINAL</span>
+          <span class="console-ready">
+            <i id="status-dot" class="orb-yellow"></i>
+            <span id="status-text">STANDBY</span>
+          </span>
+        </div>
+
+        <div class="terminal-shell">
+          <!-- Left decorative telemetry rail -->
+          <aside class="term-rail" aria-hidden="true">
+            <div class="rail-block">
+              <span>0x7FF0A...</span>
+              <div class="mini-wave"></div>
+            </div>
+            <div class="rail-block">
+              <span>ADDRESS</span>
+              <div class="mini-bars"></div>
+            </div>
+            <div class="rail-block">
+              <span class="rail-dots">▚▞▚</span>
+              <div class="mini-grid"></div>
+            </div>
+          </aside>
+
+          <!-- Log output -->
+          <div class="log-output" id="log-output" role="log" aria-live="polite">
             <pre id="console"></pre>
           </div>
 
-          <div class="card-foot">
-            <span>OUTPUT STREAM</span>
-            <span id="log-count">0 lines</span>
-          </div>
+          <!-- Right decorative telemetry rail -->
+          <aside class="term-rail right" aria-hidden="true">
+            <div class="rail-badge">SYS_ERR_403</div>
+            <div class="rail-graph"></div>
+            <div class="rail-badge bottom">TELEMETRY</div>
+          </aside>
         </div>
 
-        <div class="fw-badge" id="fw-detect" hidden>Firmware: detecting…</div>
+        <div class="terminal-footer">
+          <span>OUTPUT STREAM // <b id="log-count">0</b> LINES</span>
+          <span class="foot-bars" aria-hidden="true">▂▃▅▆▇▆▅▃▂</span>
+        </div>
+
+        <!-- Optional firmware badge -->
+        <p class="fw-detect" id="fw-detect" hidden>Detecting firmware…</p>
       </section>
 
-      <!-- 3. FOOTER STATUS -->
-      <footer class="stage-footer">
-        <dl class="credits-dl">
-          <div>
-            <dt>SSN (Jaden Miller)</dt>
-            <dd>Userland R/W</dd>
-          </div>
-          <div>
-            <dt>TFujiwara</dt>
-            <dd>GLM 5.3 Sponsor</dd>
-          </div>
-          <div>
-            <dt>discodrew</dt>
-            <dd>Claude Sponsor</dd>
-          </div>
-          <div class="dl-highlight">
-            <dt>UnknownLabs</dt>
-            <dd>Community Ride</dd>
-          </div>
-        </dl>
-      </footer>
-
-      <!-- Dynamic Banners -->
-      <p id="success-banner" class="banner ok" hidden></p>
-      <p id="restart-banner" class="banner fail" hidden>
-        ⚠ Mission failed — power cycle your PS5 and reload.
+      <!-- 5. BANNERS -->
+      <p id="success-banner" class="hud-banner success" hidden></p>
+      <p id="restart-banner" class="hud-banner fail" hidden>
+        ⚠ MISSION FAILED — POWER CYCLE YOUR PS5 AND RELOAD
       </p>
     </div>
 
     <script>
-      (() => {
+      (function () {
         const FALLBACK = 'https://breadjs.github.io/elnino/src/main.js';
-        const stamp = `?t=${Date.now()}`;
+        const stamp = '?v=' + Date.now();
 
-        const inject = (path, onFail) => {
-          const el = document.createElement('script');
-          el.src = path + stamp;
-          el.async = false;
-          el.onerror = onFail;
-          document.body.append(el);
-        };
+        function inject(src, onerror) {
+          const s = document.createElement('script');
+          s.src = src + stamp;
+          s.async = false;
+          if (onerror) s.onerror = onerror;
+          document.body.appendChild(s);
+        }
 
-        inject('src/main.js', () => inject(FALLBACK));
+        inject('src/main.js', function () {
+          inject(FALLBACK);
+        });
       })();
     </script>
   </body>
