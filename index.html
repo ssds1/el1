@@ -3,128 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0c10" />
+    <meta name="theme-color" content="#06080b" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino // System Telemetry</title>
+    <title>ELNINO // System Telemetry</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="hud-frame">
+    <div class="telemetry-hud">
+
       <!-- 1. TOP TELEMETRY BAR -->
-      <header class="hud-top-bar">
-        <div class="tele-left">
-          <span class="pulse-orb"></span>
-          <span class="tele-status">STANDBY // SYSTEM TELEMETRY</span>
+      <header class="hud-bar">
+        <div class="bar-left">
+          <span class="dot-amber"></span>
+          <span class="bar-title">STANDBY // SYSTEM TELEMETRY</span>
         </div>
-        <div class="tele-right">
-          <span class="tele-wave" aria-hidden="true">∿</span>
-          <span class="tele-bars" aria-hidden="true">▂▄▆▃▅</span>
-          <span class="tele-uptime">UPTIME: 0d: 2ms</span>
+        <div class="bar-right">
+          <!-- Pulse Wave SVG -->
+          <svg class="ico-wave" viewBox="0 0 36 18" fill="none">
+            <path d="M2 9h6l3-6 4 12 4-9 3 3h12" stroke="#ff8c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <!-- Signal Bars SVG -->
+          <svg class="ico-signal" viewBox="0 0 22 18" fill="none">
+            <rect x="2" y="11" width="3" height="6" rx="1" fill="#ff8c1a"/>
+            <rect x="8" y="7" width="3" height="10" rx="1" fill="#ff8c1a"/>
+            <rect x="14" y="3" width="3" height="14" rx="1" fill="#ff8c1a"/>
+          </svg>
+          <!-- Segmented Uptime Meter -->
+          <div class="uptime-group">
+            <div class="seg-bar">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="uptime-txt">UPTIME: 0d: 2Ms</span>
+          </div>
         </div>
       </header>
 
       <!-- 2. BRAND + LAUNCH DEMO -->
-      <section class="hud-brand-row">
-        <div class="brand-plaque">
-          <div class="flame-emblem">
-            <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+      <section class="brand-row">
+        <div class="brand-card">
+          <div class="brand-icon-box">
+            <svg viewBox="0 0 64 64" width="26" height="26">
               <path d="M32 6C22 18 14 25 14 38a18 18 0 0 0 36 0c0-10-6-14-10-24-2 6-5 8-8 10 1-7-1-13 0-18z" fill="#ff7b00"/>
-              <path d="M32 16c-6 10-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd000"/>
+              <path d="M32 16c-6 10-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd966"/>
             </svg>
           </div>
-          <div class="brand-text">
+          <div class="brand-info">
             <h1>ELNINO · 忍</h1>
             <p>Crafted by BreadJS · Ascend</p>
           </div>
         </div>
 
-        <button class="launch-btn" id="demo-button" type="button">
-          <span class="btn-icon">❖</span> LAUNCH DEMO
+        <button class="demo-cta" id="demo-button" type="button">
+          <span class="cta-brackets">❮ ❯</span>
+          <svg class="cta-fire" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M12 2C8 7 5 10 5 15a7 7 0 0 0 14 0c0-4-2-6-4-9-1 2-2 3-3 4 0-3 0-5 0-8z" fill="#ff6a00" stroke="#ffd257" stroke-width="1.2"/>
+          </svg>
+          <span>LAUNCH DEMO</span>
         </button>
       </section>
 
       <!-- 3. OPERATOR CREDITS // NETWORK -->
-      <section class="credits-panel">
-        <div class="panel-head">
-          <span class="head-title">OPERATOR CREDITS // NETWORK</span>
-          <span class="head-deco" aria-hidden="true"></span>
+      <section class="hud-panel credits-panel">
+        <div class="panel-header">
+          <span class="panel-title">OPERATOR CREDITS // NETWORK</span>
+          <svg class="circuit-deco" viewBox="0 0 160 28" fill="none">
+            <path d="M10 24h35l8-8h30l6 6h45l10-10h15" stroke="rgba(255,150,50,0.3)" stroke-width="1.2"/>
+            <circle cx="45" cy="24" r="2" fill="#ff9d2e"/>
+            <circle cx="83" cy="16" r="2" fill="#ff9d2e"/>
+            <circle cx="134" cy="22" r="2" fill="#ff9d2e"/>
+            <circle cx="149" cy="12" r="2.5" fill="#ff9d2e"/>
+          </svg>
         </div>
 
         <div class="credits-grid">
-          <article class="credit-card">
-            <strong>SSN (Jaden Miller)</strong>
-            <span>Userland R/W</span>
-          </article>
-          <article class="credit-card">
-            <strong>TFujiwara</strong>
-            <span>GLM 5.3 Sponsor</span>
-          </article>
-          <article class="credit-card">
-            <strong>discodrew</strong>
-            <span>Claude Sponsor</span>
-          </article>
-          <article class="credit-card">
-            <strong>UnknownLabs</strong>
-            <span>Community Ride</span>
-          </article>
+          <!-- Card 1 -->
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>SSN (Jaden Miller)</strong>
+              <span>Userland R/W</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <!-- Card 2 -->
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>TFujiwara</strong>
+              <span>GLM 5.3 Sponsor</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <!-- Card 3 -->
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>discodrew</strong>
+              <span>Claude Sponsor</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <!-- Card 4 -->
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>UnknownLabs</strong>
+              <span>Community Ride</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
         </div>
       </section>
 
       <!-- 4. MISSION LOG // CONSOLE TERMINAL -->
-      <section class="console-panel">
-        <div class="panel-head">
-          <span class="head-title">MISSION LOG // CONSOLE TERMINAL</span>
-          <span class="console-ready">
-            <i id="status-dot" class="orb-yellow"></i>
+      <section class="hud-panel console-panel">
+        <div class="panel-header">
+          <span class="panel-title">MISSION LOG // CONSOLE TERMINAL</span>
+          <span class="status-pill">
+            <i id="status-dot" class="dot-amber"></i>
             <span id="status-text">STANDBY</span>
           </span>
         </div>
 
-        <div class="terminal-shell">
-          <!-- Left decorative telemetry rail -->
-          <aside class="term-rail" aria-hidden="true">
-            <div class="rail-block">
-              <span class="rail-tag">0x7FF0A...</span>
-              <div class="mini-wave"></div>
-            </div>
-            <div class="rail-block">
-              <span class="rail-tag">ADDRESS</span>
-              <div class="mini-bars"></div>
-            </div>
-            <div class="rail-block">
-              <span class="rail-hex">▚▞▚</span>
-              <div class="mini-grid"></div>
-            </div>
-            <div class="mini-code">0x401<br>0x820<br>0xA00</div>
-          </aside>
+        <!-- Sci-Fi Bezel -->
+        <div class="console-bezel">
+          <div class="bezel-corner tl"></div>
+          <div class="bezel-corner tr"></div>
+          <div class="bezel-corner bl"></div>
+          <div class="bezel-corner br"></div>
 
-          <!-- Log output -->
-          <div class="log-output" id="log-output" role="log" aria-live="polite">
-            <pre id="console"></pre>
+          <div class="terminal-grid">
+            <!-- Left Telemetry Rail -->
+            <aside class="side-rail left" aria-hidden="true">
+              <div class="rail-seg-bars">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <span class="micro-hex">0x7FF0A...</span>
+              <svg class="micro-graph" viewBox="0 0 40 22" fill="none">
+                <path d="M0 18 Q10 4 20 14 T40 8" stroke="#ff9d2e" stroke-width="1.5"/>
+                <path d="M0 18 Q10 4 20 14 T40 8 L40 22 L0 22 Z" fill="rgba(255,157,46,0.18)"/>
+              </svg>
+              <div class="rail-frame">
+                <span>ADDRESS</span>
+                <div class="micro-hexgrid"></div>
+              </div>
+              <div class="rail-ticks">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="rail-dots">0101<br>1010</div>
+            </aside>
+
+            <!-- Center Terminal Output -->
+            <div class="screen-crt" id="log-output" role="log" aria-live="polite">
+              <pre id="console"></pre>
+            </div>
+
+            <!-- Right Telemetry Rail -->
+            <aside class="side-rail right" aria-hidden="true">
+              <div class="sys-tag">SYS_ERR_403</div>
+              <div class="rail-meter">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <svg class="micro-graph bottom" viewBox="0 0 40 16" fill="none">
+                <path d="M0 12 Q10 2 20 10 T40 4" stroke="#ff8c1a" stroke-width="1.5"/>
+              </svg>
+              <span class="tele-label">TELEMETRY</span>
+            </aside>
           </div>
-
-          <!-- Right decorative telemetry rail -->
-          <aside class="term-rail right" aria-hidden="true">
-            <div class="rail-badge">SYS_ERR_403</div>
-            <div class="rail-graph"></div>
-            <div class="rail-badge bottom">TELEMETRY</div>
-          </aside>
         </div>
 
-        <div class="terminal-footer">
-          <span>OUTPUT STREAM // <b id="log-count">0</b> LINES</span>
-          <span class="foot-bars" aria-hidden="true">▁▃▄▆▇▆▄▃▁</span>
+        <!-- Terminal Footer -->
+        <div class="console-footer">
+          <span class="stream-txt">OUTPUT STREAM // <b id="log-count">0</b> LINES</span>
+          <div class="footer-meters">
+            <!-- Equalizer SVG -->
+            <svg class="eq-bars" viewBox="0 0 60 14" fill="none">
+              <rect x="2" y="9" width="3" height="5" fill="#8b6b4a"/>
+              <rect x="8" y="6" width="3" height="8" fill="#8b6b4a"/>
+              <rect x="14" y="3" width="3" height="11" fill="#ff9d2e"/>
+              <rect x="20" y="7" width="3" height="7" fill="#8b6b4a"/>
+              <rect x="26" y="5" width="3" height="9" fill="#ff9d2e"/>
+              <rect x="32" y="2" width="3" height="12" fill="#ff9d2e"/>
+              <rect x="38" y="6" width="3" height="8" fill="#8b6b4a"/>
+              <rect x="44" y="8" width="3" height="6" fill="#8b6b4a"/>
+              <rect x="50" y="4" width="3" height="10" fill="#ff9d2e"/>
+            </svg>
+            <!-- Segmented Bar -->
+            <div class="seg-pill">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
         </div>
 
-        <!-- Optional firmware badge -->
         <p class="fw-detect" id="fw-detect" hidden>Detecting firmware…</p>
       </section>
 
       <!-- 5. BANNERS -->
-      <p id="success-banner" class="hud-banner success" hidden></p>
-      <p id="restart-banner" class="hud-banner fail" hidden>
-        ⚠ MISSION FAILED — POWER CYCLE YOUR PS5 AND RELOAD
-      </p>
+      <p id="success-banner" class="alert-banner success" hidden></p>
+
+      <div id="restart-banner" class="alert-banner danger" hidden>
+        <div class="hazard-strip"></div>
+        <div class="alert-inner">
+          <span>⚠ MISSION FAILED — POWER CYCLE YOUR PS5 AND RELOAD</span>
+        </div>
+        <div class="hazard-strip"></div>
+      </div>
+
     </div>
 
     <script>
