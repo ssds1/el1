@@ -18,17 +18,14 @@
           <span class="bar-title">STANDBY // SYSTEM TELEMETRY</span>
         </div>
         <div class="bar-right">
-          <!-- Pulse Wave SVG -->
           <svg class="ico-wave" viewBox="0 0 36 18" fill="none">
             <path d="M2 9h6l3-6 4 12 4-9 3 3h12" stroke="#ff8c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <!-- Signal Bars SVG -->
           <svg class="ico-signal" viewBox="0 0 22 18" fill="none">
             <rect x="2" y="11" width="3" height="6" rx="1" fill="#ff8c1a"/>
             <rect x="8" y="7" width="3" height="10" rx="1" fill="#ff8c1a"/>
             <rect x="14" y="3" width="3" height="14" rx="1" fill="#ff8c1a"/>
           </svg>
-          <!-- Segmented Uptime Meter -->
           <div class="uptime-group">
             <div class="seg-bar">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -42,7 +39,7 @@
       <section class="brand-row">
         <div class="brand-card">
           <div class="brand-icon-box">
-            <svg viewBox="0 0 64 64" width="26" height="26">
+            <svg viewBox="0 0 64 64" width="32" height="32">
               <path d="M32 6C22 18 14 25 14 38a18 18 0 0 0 36 0c0-10-6-14-10-24-2 6-5 8-8 10 1-7-1-13 0-18z" fill="#ff7b00"/>
               <path d="M32 16c-6 10-10 14-10 22a10 10 0 0 0 20 0c0-6-3-9-6-14-1 4-2 5-4 6 0-4 0-9 0-14z" fill="#ffd966"/>
             </svg>
@@ -55,7 +52,7 @@
 
         <button class="demo-cta" id="demo-button" type="button">
           <span class="cta-brackets">❮ ❯</span>
-          <svg class="cta-fire" viewBox="0 0 24 24" width="16" height="16">
+          <svg class="cta-fire" viewBox="0 0 24 24" width="20" height="20">
             <path d="M12 2C8 7 5 10 5 15a7 7 0 0 0 14 0c0-4-2-6-4-9-1 2-2 3-3 4 0-3 0-5 0-8z" fill="#ff6a00" stroke="#ffd257" stroke-width="1.2"/>
           </svg>
           <span>LAUNCH DEMO</span>
@@ -76,7 +73,6 @@
         </div>
 
         <div class="credits-grid">
-          <!-- Card 1 -->
           <div class="credit-box">
             <div class="hazard-corner top"></div>
             <div class="hex-pattern"></div>
@@ -86,7 +82,6 @@
             </div>
             <div class="hazard-corner bottom"></div>
           </div>
-          <!-- Card 2 -->
           <div class="credit-box">
             <div class="hazard-corner top"></div>
             <div class="hex-pattern"></div>
@@ -96,7 +91,6 @@
             </div>
             <div class="hazard-corner bottom"></div>
           </div>
-          <!-- Card 3 -->
           <div class="credit-box">
             <div class="hazard-corner top"></div>
             <div class="hex-pattern"></div>
@@ -106,7 +100,6 @@
             </div>
             <div class="hazard-corner bottom"></div>
           </div>
-          <!-- Card 4 -->
           <div class="credit-box">
             <div class="hazard-corner top"></div>
             <div class="hex-pattern"></div>
@@ -129,7 +122,6 @@
           </span>
         </div>
 
-        <!-- Sci-Fi Bezel -->
         <div class="console-bezel">
           <div class="bezel-corner tl"></div>
           <div class="bezel-corner tr"></div>
@@ -137,11 +129,9 @@
           <div class="bezel-corner br"></div>
 
           <div class="terminal-grid">
-            <!-- Left Telemetry Rail -->
+            <!-- Left Rail -->
             <aside class="side-rail left" aria-hidden="true">
-              <div class="rail-seg-bars">
-                <i></i><i></i><i></i><i></i>
-              </div>
+              <div class="rail-seg-bars"><i></i><i></i><i></i><i></i></div>
               <span class="micro-hex">0x7FF0A...</span>
               <svg class="micro-graph" viewBox="0 0 40 22" fill="none">
                 <path d="M0 18 Q10 4 20 14 T40 8" stroke="#ff9d2e" stroke-width="1.5"/>
@@ -151,23 +141,19 @@
                 <span>ADDRESS</span>
                 <div class="micro-hexgrid"></div>
               </div>
-              <div class="rail-ticks">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
+              <div class="rail-ticks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="rail-dots">0101<br>1010</div>
             </aside>
 
-            <!-- Center Terminal Output -->
+            <!-- Center Log Screen -->
             <div class="screen-crt" id="log-output" role="log" aria-live="polite">
               <pre id="console"></pre>
             </div>
 
-            <!-- Right Telemetry Rail -->
+            <!-- Right Rail -->
             <aside class="side-rail right" aria-hidden="true">
               <div class="sys-tag">SYS_ERR_403</div>
-              <div class="rail-meter">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
+              <div class="rail-meter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <svg class="micro-graph bottom" viewBox="0 0 40 16" fill="none">
                 <path d="M0 12 Q10 2 20 10 T40 4" stroke="#ff8c1a" stroke-width="1.5"/>
               </svg>
@@ -176,11 +162,9 @@
           </div>
         </div>
 
-        <!-- Terminal Footer -->
         <div class="console-footer">
           <span class="stream-txt">OUTPUT STREAM // <b id="log-count">0</b> LINES</span>
           <div class="footer-meters">
-            <!-- Equalizer SVG -->
             <svg class="eq-bars" viewBox="0 0 60 14" fill="none">
               <rect x="2" y="9" width="3" height="5" fill="#8b6b4a"/>
               <rect x="8" y="6" width="3" height="8" fill="#8b6b4a"/>
@@ -192,7 +176,6 @@
               <rect x="44" y="8" width="3" height="6" fill="#8b6b4a"/>
               <rect x="50" y="4" width="3" height="10" fill="#ff9d2e"/>
             </svg>
-            <!-- Segmented Bar -->
             <div class="seg-pill">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
